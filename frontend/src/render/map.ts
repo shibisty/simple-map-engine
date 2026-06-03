@@ -51,7 +51,8 @@ export default(mapName: any, tilesData: any, container: any) => {
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
     renderer.autoClear = true;
-    container.appendChild(renderer.domElement);
+    const rendererElement = renderer.domElement;
+    container.appendChild(rendererElement);
 
     // =====================================================
     // LAYERS (ZOOM BLENDING)
@@ -201,8 +202,8 @@ export default(mapName: any, tilesData: any, container: any) => {
     // =====================================================
     // WHEEL ZOOM (TARGET)
     // =====================================================
-    window.addEventListener("wheel", (e) => {
-        if (e.deltaY < 0) {
+    window.addEventListener("wheel", (event) => {
+        if (event.deltaY < 0) {
             zoomTarget = Math.min(MAX_ZOOM, zoomTarget + 1);
         } else {
             zoomTarget = Math.max(MIN_ZOOM, zoomTarget - 1);
@@ -220,23 +221,23 @@ export default(mapName: any, tilesData: any, container: any) => {
     let rotX = 0;
     let rotY = 0;
 
-    window.addEventListener("mousedown", e => {
-        lastX = e.clientX;
-        lastY = e.clientY;
+    window.addEventListener("mousedown", (event) => {
+        lastX = event.clientX;
+        lastY = event.clientY;
         
-        if (e.shiftKey) {
+        if (event.shiftKey) {
             rotating = true;
         } else {
             dragging = true;
         }
     });
 
-    window.addEventListener("mouseup", () => {
+    window.addEventListener("mouseup", (event) => {
         dragging = false;
         rotating = false;
     });
 
-    window.addEventListener("mousemove", e => {
+    window.addEventListener("mousemove", (event) => {
 
         if (!dragging && !rotating) {
             return;
@@ -247,8 +248,8 @@ export default(mapName: any, tilesData: any, container: any) => {
 
         // lastX = e.clientX;
         // lastY = e.clientY;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
+        const dx = event.clientX - lastX;
+        const dy = event.clientY - lastY;
 
         if (dragging) {
             camX -= dx;
@@ -263,8 +264,18 @@ export default(mapName: any, tilesData: any, container: any) => {
             rotX = Math.max(-1.2, Math.min(1.2, rotX));
         }
 
-        lastX = e.clientX;
-        lastY = e.clientY;
+        lastX = event.clientX;
+        lastY = event.clientY;
+    });
+
+    window.addEventListener("resize", (event) => {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
     });
 
     // =====================================================

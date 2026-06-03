@@ -3,9 +3,6 @@ import * as THREE from "three";
 export default (panoName: any, tilesData: any, container: any) => {
     const PATH = `/assets/pano/${panoName}/0/0`;
 
-    // fetch(`${PATH}/tiles.json`)
-    //     .then(r => r.json())
-    //     .then(data => {
     // =========================================
     // CONFIG
     // =========================================
@@ -19,7 +16,6 @@ export default (panoName: any, tilesData: any, container: any) => {
     // =========================================
     // SCENE
     // =========================================
-
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(
@@ -36,7 +32,7 @@ export default (panoName: any, tilesData: any, container: any) => {
     });
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-    document.body.appendChild(renderer.domElement);
+    container.appendChild(renderer.domElement);
 
 
     // =========================================
@@ -223,5 +219,4 @@ export default (panoName: any, tilesData: any, container: any) => {
             window.innerHeight
         );
     });
-        // });
 }
